@@ -116,6 +116,13 @@ class Settings(BaseSettings):
     hf_image_filename: str 
     max_upload_bytes: int = 5 * 1024 * 1024
 
+    # Análise de vídeo (Fase 4)
+    max_video_bytes: int = 100 * 1024 * 1024
+    video_max_seconds: float = 120
+    video_target_fps: float = 10
+    video_yolo_weights: Optional[str] = None
+    video_pose_weights: Optional[str] = None
+
     # LLM cloud principal
     llm_provider: Optional[str] = None
     llm_api_key: Optional[str] = None

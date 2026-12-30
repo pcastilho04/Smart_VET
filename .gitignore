@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Dados gerados em execução
+src/back-end/fastapi/storage/
+src/back-end/fastapi/logs/
+*.pt
+*.onnx

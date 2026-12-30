@@ -18,6 +18,7 @@ st.set_page_config(
 from agente import FASTAPI_URL, api_headers, render_agente  # noqa: E402
 from painel import load_tabular_options, render_painel  # noqa: E402
 from tabular import render_tabular  # noqa: E402
+from video import render_video  # noqa: E402
 from vision import render_vision  # noqa: E402
 
 
@@ -32,11 +33,12 @@ else:
     st.caption("Para anexar exames ao prontuário, selecione primeiro um paciente na aba Agente Veterinário. Sem paciente selecionado, os exames não serão associados a um prontuário.")
 
 # Navegação principal: cada módulo conserva sua própria responsabilidade.
-tab_painel, tab_clinica, tab_dermatologica, tab_agente = st.tabs(
+tab_painel, tab_clinica, tab_dermatologica, tab_video, tab_agente = st.tabs(
     [
         "📊 Painel e auditoria",
         "🩺 Triagem clínica",
         "🔬 Triagem dermatológica",
+        "🎥 Análise de vídeo",
         "🌐 Agente veterinário",
     ]
 )
@@ -66,6 +68,9 @@ with tab_clinica:
 with tab_dermatologica:
     # Mantém o contrato original do módulo de visão computacional.
     render_vision(FASTAPI_URL, api_headers)
+
+with tab_video:
+    render_video(FASTAPI_URL, api_headers)
 
 with tab_agente:
     render_agente(

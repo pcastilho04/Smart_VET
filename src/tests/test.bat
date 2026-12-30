@@ -80,7 +80,7 @@ echo EXECUTANDO PYTEST
 echo ==================================
 echo.
 
-python -m pytest test_api.py ^
+python -m pytest test_video_analysis.py test_api.py ^
     -vv ^
     -s ^
     --capture=no ^

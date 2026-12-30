@@ -146,6 +146,7 @@ from agente import (  # noqa: E402
 )
 from tabular import router as tabular_router, initialize_tabular  # noqa: E402
 from vision import router as vision_router, initialize_vision  # noqa: E402
+from video import router as video_router, video_dependencies_available  # noqa: E402
 
 
 # ===========================================================================
@@ -271,6 +272,7 @@ async def persist_tabular_vision_exam_results(request: Request, call_next):
         and "multipart/form-data" in content_type_in
         and "/documents/upload" not in path_hint
         and "/chat" not in path_hint
+        and "/predict/video" not in path_hint  # vídeos não são copiados para a memória
     ):
         try:
             total_captured = 0
@@ -319,7 +321,9 @@ async def persist_tabular_vision_exam_results(request: Request, call_next):
     if any(term in route_hint for term in ("/health", "status", "options", "labels", "metadata")):
         return response
 
-    if any(term in route_hint for term in ("vision", "dermat", "skin", "dog_breed", "image")):
+    if "/predict/video" in route_hint:
+        exam_type = "video"
+    elif any(term in route_hint for term in ("vision", "dermat", "skin", "dog_breed", "image")):
         exam_type = "vision"
     elif any(term in route_hint for term in ("tabular", "triage", "clinical", "animal_condition", "symptom")):
         exam_type = "tabular"
@@ -801,6 +805,7 @@ app.include_router(audit_router, dependencies=[Depends(require_api_key)])
 app.include_router(chat_router)
 app.include_router(tabular_router)
 app.include_router(vision_router)
+app.include_router(video_router)
 
 
 # ===========================================================================
@@ -865,6 +870,7 @@ def health():
             "chat": "registered",
             "tabular": "initialized" if getattr(app.state, "tabular_initialized", False) else "not_initialized",
             "vision": "initialized" if getattr(app.state, "vision_initialized", False) else "not_initialized",
+            "video": "available" if video_dependencies_available() else "dependencies_not_installed",
             "rag": "initialized" if getattr(app.state, "rag_initialized", False) else "not_initialized",
         },
         "models": get_models_health(),

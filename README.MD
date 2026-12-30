@@ -10,6 +10,7 @@ Cada etapa do projeto está organizada em arquivos separados para facilitar a na
 - [Fase 1](./FASE1.MD) — Disponível
 - [Fase 2](./FASE2.MD) — Disponível
 - [Fase 3](./FASE3.MD) — Disponível
+- [Fase 4](./FASE4.MD) — Análise de vídeo
 
 # 🖥️ Endpoints
 

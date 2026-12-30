@@ -330,7 +330,7 @@ class EmailRequest(BaseModel):
 
 
 class PatientExamRecordRequest(BaseModel):
-    exam_type: Literal["tabular", "vision", "clinical_exam", "other"] = "other"
+    exam_type: Literal["tabular", "vision", "video", "clinical_exam", "other"] = "other"
     title: str = Field(..., min_length=1, max_length=180)
     result: Any
     patient_name: Optional[str] = Field(default=None, max_length=100)
@@ -1132,7 +1132,7 @@ class RAGService:
         if not patient_id or len(patient_id) > 120:
             raise ValueError("Informe um patient_id válido para registrar o exame.")
         exam_type = str(exam_type or "other").strip().lower()
-        if exam_type not in {"tabular", "vision", "clinical_exam", "other"}:
+        if exam_type not in {"tabular", "vision", "video", "clinical_exam", "other"}:
             exam_type = "other"
         title = str(title or f"Exame {exam_type}").strip()[:180]
         safe_result = _sanitize_exam_value(result)
